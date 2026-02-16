@@ -1,0 +1,40 @@
+{
+  "name": "TikTok Trend Decoder",
+  "short_name": "TrendDecoder",
+  "description": "Decode TikTok trends → find the products, music, and origin behind viral videos",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#ff0050",
+  "orientation": "portrait",
+  "scope": "/",
+  "icons": [
+    {
+      "src": "/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["entertainment", "social"],
+  "shortcuts": [
+    {
+      "name": "Decode Trend",
+      "short_name": "Decode",
+      "description": "Paste a TikTok link to decode the trend",
+      "url": "/",
+      "icons": [
+        {
+          "src": "/icon-192x192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}
