@@ -1,32 +1,144 @@
 @import "tailwindcss";
 
+/* =====================================================
+   MERIDIAN CORE FUSION SYSTEM - DESIGN TOKENS
+   Philosophy: Dark-First, Radioactive Slime Glow, Apple-Level Micro-interactions
+   Version: 3.0.0 (Core Fusion Complete)
+   ===================================================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* =====================================================
+     MERIDIAN COLOR PALETTE - Dark-First System
+     ===================================================== */
+  
+  /* Background Surfaces */
+  --color-void: #050505;           /* True Void - Primary Background */
+  --color-midnight: #0A0A18;       /* Midnight Ink - Secondary Surface */
+  --color-panel: #111111;          /* Panel Surface */
+  --color-elevated: #1F1F35;       /* Elevated Surface */
+  
+  /* Dominant Glow */
+  --color-slime: #2AFF00;          /* Radioactive Slime - DOMINANT GLOW */
+  --color-slime-dim: rgba(42, 255, 0, 0.1);
+  --color-slime-glow: rgba(42, 255, 0, 0.4);
+  --color-slime-intense: rgba(42, 255, 0, 0.3);
+  
+  /* Supporting Colors */
+  --color-cyan: #00F0FF;           /* Plasma Cyan */
+  --color-rose: #FF2E88;           /* Neon Rose - Destabilizer */
+  
+  /* Chrome Tiers */
+  --color-chrome-liquid: #E6E6E6;  /* Liquid Chrome */
+  --color-chrome-dirty: #5B5B5B;   /* Dirty Chrome */
+  
+  /* Semantic Aliases */
+  --color-accent: var(--color-slime);
+  --color-accent-hover: var(--color-cyan);
+  --color-text: var(--color-chrome-liquid);
+  --color-text-sec: var(--color-chrome-dirty);
+  --color-border: #1a1a1a;
+  
+  /* Legacy Semantic Colors (for compatibility) */
+  --color-success: var(--color-slime);
+  --color-warning: var(--color-rose);
+  --color-danger: #ff453a;
+  --color-info: var(--color-cyan);
+
+  /* Spacing Scale (8px base) */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 48px;
+  --space-2xl: 96px;
+
+  /* Border Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  /* Glow Shadows */
+  --glow-slime: 0 0 20px rgba(42, 255, 0, 0.4);
+  --glow-slime-subtle: 0 0 10px rgba(42, 255, 0, 0.2);
+  --glow-cyan: 0 0 20px rgba(0, 240, 255, 0.3);
+  --glow-rose: 0 0 20px rgba(255, 46, 136, 0.3);
+  
+  /* Traditional Shadows (minimal use) */
+  --shadow-subtle: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-medium: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-large: 0 20px 40px rgba(0, 0, 0, 0.5);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+/* Light Mode Override (for accessibility preference) */
+@media (prefers-color-scheme: light) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --color-void: #f5f5f7;
+    --color-midnight: #ffffff;
+    --color-panel: #ffffff;
+    --color-elevated: #f9f9f9;
+    --color-chrome-liquid: #1d1d1f;
+    --color-chrome-dirty: #86868b;
+    --color-border: #e5e5e7;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* =====================================================
+   MERIDIAN MOTION SYSTEM - Apple-Standard Micro-interactions
+   ===================================================== */
+
+/* Easing Curves */
+:root {
+  --ease-ios: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-entrance: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-pulse: cubic-bezier(0.4, 0, 0.6, 1);
 }
 
-/* Custom Animations */
-@keyframes slide-in {
+/* Core Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slimePulse {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(42, 255, 0, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(42, 255, 0, 0.4);
+  }
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes modalSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes toastSlideIn {
   from {
     transform: translateX(100%);
     opacity: 0;
@@ -37,65 +149,6 @@ body {
   }
 }
 
-@keyframes fade-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes pulse-subtle {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.8;
-  }
-}
-
-.animate-slide-in {
-  animation: slide-in 0.3s ease-out;
-}
-
-.animate-fade-in {
-  animation: fade-in 0.2s ease-out;
-}
-
-.animate-pulse-subtle {
-  animation: pulse-subtle 2s ease-in-out infinite;
-}
-
-/* Improved focus states for accessibility */
-*:focus-visible {
-  outline: 2px solid #3b82f6;
-  outline-offset: 2px;
-  border-radius: 4px;
-}
-
-/* Touch target improvements */
-@media (pointer: coarse) {
-  button, a, input, select {
-    min-height: 44px;
-    min-width: 44px;
-  }
-}
-
-/* Smooth transitions */
-.transition-all-smooth {
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* Keyboard focus indicators for trend cards */
-.keyboard-nav-focus:focus-visible {
-  outline: 4px solid #3b82f6;
-  outline-offset: 2px;
-}
-
-/* Loading shimmer effect */
 @keyframes shimmer {
   0% {
     background-position: -1000px 0;
@@ -105,16 +158,169 @@ body {
   }
 }
 
-.shimmer {
-  background: linear-gradient(
-    90deg,
-    #f0f0f0 0%,
-    #e0e0e0 20%,
-    #f0f0f0 40%,
-    #f0f0f0 100%
-  );
-  background-size: 1000px 100%;
-  animation: shimmer 2s infinite linear;
+@keyframes glowPulse {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Stagger animations for trend cards */
+.animate-stagger-in {
+  animation: fadeInUp 400ms var(--ease-entrance) backwards;
+}
+
+.stagger-1 { animation-delay: 0ms; }
+.stagger-2 { animation-delay: 100ms; }
+.stagger-3 { animation-delay: 200ms; }
+.stagger-4 { animation-delay: 300ms; }
+.stagger-5 { animation-delay: 400ms; }
+.stagger-6 { animation-delay: 500ms; }
+.stagger-7 { animation-delay: 600ms; }
+.stagger-8 { animation-delay: 700ms; }
+.stagger-9 { animation-delay: 800ms; }
+.stagger-10 { animation-delay: 900ms; }
+
+/* Decode result pulse animation */
+@keyframes decodePulse {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(42, 255, 0, 0.3);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(42, 255, 0, 0.5);
+    transform: scale(1.01);
+  }
+}
+
+.decode-pulse {
+  animation: decodePulse 1.4s ease-in-out infinite;
+}
+
+/* Search focus glow pulse */
+.search-glow-pulse:focus {
+  animation: slimePulse 2s ease-in-out infinite;
+}
+
+/* =====================================================
+   MERIDIAN BUTTON STATES - Apple-Level Micro-interactions
+   ===================================================== */
+
+/* Core Button Base */
+.btn-meridian {
+  position: relative;
+  background: linear-gradient(135deg, var(--color-void) 0%, var(--color-elevated) 100%);
+  box-shadow: inset 0 0 2px rgba(42, 255, 0, 0.1);
+  transition: all 200ms var(--ease-ios);
+  overflow: hidden;
+}
+
+/* Rest state - subtle gradient + inner glow */
+.btn-meridian {
+  border: 1px solid transparent;
+}
+
+/* Hover state - bloom effect */
+.btn-meridian:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 20px rgba(42, 255, 0, 0.4), inset 0 0 2px rgba(42, 255, 0, 0.1);
+  border-color: rgba(42, 255, 0, 0.3);
+}
+
+/* Active state - inner glow intensifies */
+.btn-meridian:active {
+  transform: scale(0.98);
+  box-shadow: inset 0 0 4px rgba(42, 255, 0, 0.3), 0 0 10px rgba(42, 255, 0, 0.2);
+}
+
+/* Focus state - slime ring */
+.btn-meridian:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-slime), 0 0 8px rgba(42, 255, 0, 0.5);
+}
+
+/* Primary CTA Button - Slime Gradient */
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-slime) 0%, #1acc00 100%);
+  color: #000;
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #3aff10 0%, #1acc00 100%);
+  box-shadow: 0 0 25px rgba(42, 255, 0, 0.5);
+}
+
+.btn-primary:active {
+  background: linear-gradient(135deg, #24ff00 0%, #149900 100%);
+}
+
+/* Secondary Button - Chrome outline */
+.btn-secondary {
+  background: transparent;
+  border: 1px solid var(--color-chrome-dirty);
+  color: var(--color-chrome-liquid);
+}
+
+.btn-secondary:hover {
+  border-color: var(--color-slime);
+  box-shadow: 0 0 15px rgba(42, 255, 0, 0.3);
+}
+
+/* Utility Classes */
+.hover-lift {
+  transition: transform 200ms var(--ease-ios), border-color 200ms ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-slime);
+}
+
+.icon-hover {
+  transition: transform 200ms var(--ease-ios);
+}
+
+.icon-hover:hover {
+  transform: scale(1.05);
+}
+
+.button-press:active {
+  transform: scale(0.98);
+}
+
+.transition-smooth {
+  transition: all 200ms var(--ease-ios);
+}
+
+/* =====================================================
+   MERIDIAN ACCESSIBILITY - Slime Focus Ring
+   ===================================================== */
+
+/* Focus states - Slime ring with 8px blur */
+*:focus-visible {
+  outline: 2px solid var(--color-slime);
+  outline-offset: 2px;
+  border-radius: 4px;
+  box-shadow: 0 0 8px rgba(42, 255, 0, 0.5);
+}
+
+/* Keyboard navigation for cards */
+.keyboard-nav-focus:focus-visible {
+  outline: 2px solid var(--color-slime);
+  outline-offset: 4px;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 0 12px rgba(42, 255, 0, 0.4);
+}
+
+/* Touch target improvements */
+@media (pointer: coarse) {
+  button, a, input, select {
+    min-height: 48px;
+    min-width: 48px;
+  }
 }
 
 /* Reduced motion support */
@@ -125,5 +331,200 @@ body {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* =====================================================
+   MERIDIAN COMPONENT STYLES - Surface Depth & Glow
+   ===================================================== */
+
+/* Trend Card - Panel surface with border */
+.trend-card {
+  background: var(--color-panel);
+  border: 1px solid rgba(107, 114, 128, 0.3); /* border-gray-800 equivalent */
+  border-radius: var(--radius-lg);
+  transition: all 200ms var(--ease-ios);
+  position: relative;
+  overflow: hidden;
+}
+
+.trend-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(42, 255, 0, 0.05), transparent 70%);
+  opacity: 0;
+  transition: opacity 200ms var(--ease-ios);
+  pointer-events: none;
+}
+
+.trend-card:hover::before {
+  opacity: 1;
+}
+
+.trend-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(42, 255, 0, 0.2);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3), 0 0 15px rgba(42, 255, 0, 0.1);
+}
+
+/* Decode Panel - Elevated surface with backdrop blur */
+.decode-panel {
+  background: rgba(31, 31, 53, 0.95); /* var(--color-elevated) with opacity */
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(42, 255, 0, 0.2);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* Search Input - Midnight Ink with Slime glow borders */
+.search-input {
+  background: var(--color-midnight);
+  border: 1px solid rgba(107, 114, 128, 0.4);
+  color: var(--color-chrome-liquid);
+  transition: all 200ms var(--ease-ios);
+}
+
+.search-input::placeholder {
+  color: var(--color-chrome-dirty);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--color-slime);
+  box-shadow: 0 0 15px rgba(42, 255, 0, 0.3), inset 0 0 2px rgba(42, 255, 0, 0.1);
+  animation: slimePulse 2s ease-in-out infinite;
+}
+
+/* Modal backdrop - blur + darken */
+.modal-backdrop {
+  background: rgba(5, 5, 5, 0.8); /* Darker for Core Fusion */
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+
+/* Bottom sheet (mobile modal) */
+.bottom-sheet {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  max-height: 85vh;
+  background: var(--color-elevated);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  border-top: 1px solid rgba(42, 255, 0, 0.2);
+  animation: modalSlideUp 300ms var(--ease-entrance);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Toast notification */
+.toast {
+  animation: toastSlideIn 200ms var(--ease-entrance);
+  background: var(--color-elevated);
+  border: 1px solid rgba(42, 255, 0, 0.3);
+  color: var(--color-chrome-liquid);
+}
+
+/* Loading shimmer effect */
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--color-panel) 0%,
+    var(--color-elevated) 20%,
+    var(--color-panel) 40%,
+    var(--color-panel) 100%
+  );
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite linear;
+}
+
+/* Stats inline display */
+.stats-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) 0;
+}
+
+/* =====================================================
+   MERIDIAN TYPOGRAPHY - Chrome Tiers
+   ===================================================== */
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--color-void);
+  color: var(--color-chrome-liquid);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Trend headlines - Liquid Chrome */
+.text-headline {
+  color: var(--color-chrome-liquid);
+  font-weight: 600;
+  letter-spacing: -0.5%;
+}
+
+/* Analysis text - Dirty Chrome */
+.text-analysis {
+  color: var(--color-chrome-dirty);
+  font-weight: 400;
+}
+
+/* Decode CTAs - Pure white on Slime gradient */
+.text-cta {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Tabular numbers for metrics */
+.font-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tight tracking for headings */
+.tracking-tight-display {
+  letter-spacing: -0.5%;
+}
+
+.tracking-tight-hero {
+  letter-spacing: -1%;
+}
+
+.tracking-tight-metric {
+  letter-spacing: -2%;
+}
+
+/* =====================================================
+   DARK MODE FINAL PASS - Core Fusion Applied
+   ===================================================== */
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background: var(--color-void);
+  }
+  
+  /* Remove shadows in dark mode, use borders and glows instead */
+  .card {
+    box-shadow: none;
+  }
+  
+  /* Adjust backdrop for Core Fusion */
+  .modal-backdrop {
+    background: rgba(5, 5, 5, 0.85);
+  }
+  
+  /* Text overrides */
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--color-chrome-liquid);
+  }
+  
+  p, span, div {
+    color: var(--color-chrome-dirty);
   }
 }

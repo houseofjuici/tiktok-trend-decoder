@@ -4,6 +4,7 @@ declare global {
   interface Window {
     posthog?: any
     __PH_NO_COOKIE_CONSENT?: boolean
+    doNotTrack?: string
   }
 }
 
@@ -20,7 +21,7 @@ export const initPostHog = () => {
     import('posthog-js').then((module) => {
       const posthog = module.default
 
-      posthog.init(process.env.NEXT_PUBLIC_POSTHOG_KEY, {
+      posthog.init(process.env.NEXT_PUBLIC_POSTHOG_KEY!, {
         api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST || 'https://app.posthog.com',
         capture_pageview: true,
         capture_pageleave: true,

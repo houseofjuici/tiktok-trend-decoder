@@ -27,7 +27,7 @@ Sentry.init({
     }
 
     if (event.exception) {
-      const error = hint.originalException
+      const error = hint.originalException as any
 
       if (error?.message?.includes('ResizeObserver')) {
         return null

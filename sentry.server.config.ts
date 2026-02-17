@@ -11,7 +11,7 @@ Sentry.init({
   tracesSampleRate: process.env.NODE_ENV === 'production' ? 0.1 : 1.0,
 
   integrations: [
-    Sentry.httpIntegration({ tracing: true }),
+    Sentry.httpIntegration(),
     Sentry.expressIntegration(),
   ],
 
@@ -20,7 +20,7 @@ Sentry.init({
       return null
     }
 
-    const error = hint.originalException
+    const error = hint.originalException as any
 
     if (error?.statusCode === 404) {
       return null

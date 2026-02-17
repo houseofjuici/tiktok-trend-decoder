@@ -43,31 +43,45 @@ export default function EmptyState({
   const content = getTypeContent();
 
   return (
-    <div className="bg-white rounded-xl shadow-md p-12 text-center">
+    <div className="trend-card rounded-xl p-12 text-center">
       <div className="mb-6">
-        <span className="text-6xl">{content.icon}</span>
+        <span 
+          className="text-6xl"
+          style={{ 
+            filter: 'drop-shadow(0 0 15px rgba(42, 255, 0, 0.4))',
+            animation: 'slimePulse 2s ease-in-out infinite'
+          }}
+        >
+          {content.icon}
+        </span>
       </div>
 
-      <h3 className="text-xl font-semibold text-gray-900 mb-2">
+      <h3 className="text-xl font-semibold mb-2" style={{ color: 'var(--color-chrome-liquid)' }}>
         {title || content.defaultTitle}
       </h3>
 
-      <p className="text-gray-600 text-lg mb-6 max-w-md mx-auto">
+      <p className="text-lg mb-6 max-w-md mx-auto" style={{ color: 'var(--color-chrome-dirty)' }}>
         {message || content.defaultMessage}
       </p>
 
       {action && (
         <button
           onClick={action.onClick}
-          className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium inline-flex items-center gap-2"
+          className="btn-meridian btn-primary px-6 py-3 rounded-lg font-medium inline-flex items-center gap-2"
         >
           {action.label}
         </button>
       )}
 
       {type === 'offline' && (
-        <div className="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-lg max-w-md mx-auto">
-          <p className="text-sm text-blue-800">
+        <div 
+          className="mt-6 p-4 rounded-lg max-w-md mx-auto"
+          style={{
+            background: 'rgba(0, 240, 255, 0.1)',
+            border: '1px solid rgba(0, 240, 255, 0.3)'
+          }}
+        >
+          <p className="text-sm" style={{ color: 'var(--color-cyan)' }}>
             <strong>Tip:</strong> Changes you make while offline will sync when you reconnect.
           </p>
         </div>

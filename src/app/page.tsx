@@ -233,20 +233,35 @@ export default function Home() {
   const earlyWarningCount = trends.filter((t) => t.isEarlyWarning).length;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50">
+    <div className="min-h-screen" style={{ background: 'var(--color-void)' }}>
       {/* Header */}
-      <header className="bg-white shadow-sm border-b border-gray-200">
+      <header className="border-b" style={{ background: 'var(--color-midnight)', borderColor: 'rgba(107, 114, 128, 0.3)' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-3xl font-bold text-gray-900 flex items-center gap-3">
-                <span className="text-4xl">📈</span>
+              <h1 className="text-3xl font-bold flex items-center gap-3" style={{ color: 'var(--color-chrome-liquid)' }}>
+                <span 
+                  className="text-4xl"
+                  style={{ 
+                    filter: 'drop-shadow(0 0 10px rgba(42, 255, 0, 0.5))',
+                    animation: 'slimePulse 2s ease-in-out infinite'
+                  }}
+                >
+                  📈
+                </span>
                 TikTok Trend Decoder
               </h1>
-              <p className="text-gray-600 mt-1 flex items-center gap-2">
+              <p className="mt-1 flex items-center gap-2" style={{ color: 'var(--color-chrome-dirty)' }}>
                 Early trend detection for creators
                 {!isOnline && (
-                  <span className="px-2 py-1 bg-yellow-100 text-yellow-800 text-xs rounded-full font-medium">
+                  <span 
+                    className="px-2 py-1 text-xs rounded-full font-medium"
+                    style={{
+                      background: 'rgba(255, 159, 10, 0.2)',
+                      color: '#ff9f0a',
+                      border: '1px solid rgba(255, 159, 10, 0.4)'
+                    }}
+                  >
                     Offline Mode
                   </span>
                 )}
@@ -257,7 +272,7 @@ export default function Home() {
               <button
                 onClick={handleSeed}
                 disabled={isSeeding}
-                className="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 disabled:bg-gray-50 disabled:cursor-not-allowed font-medium min-h-[44px]"
+                className="btn-meridian btn-secondary px-4 py-2 rounded-lg font-medium min-h-[44px] disabled:opacity-50"
                 title="Seed database with sample data"
               >
                 {isSeeding ? 'Seeding...' : '🔄 Seed Data'}
@@ -266,7 +281,7 @@ export default function Home() {
               <button
                 onClick={handleExport}
                 disabled={isExporting}
-                className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 disabled:bg-gray-300 disabled:cursor-not-allowed font-medium min-h-[44px]"
+                className="btn-meridian btn-primary px-4 py-2 rounded-lg font-medium min-h-[44px] disabled:opacity-50"
                 title="Export trends as CSV (⌘+E)"
               >
                 {isExporting ? 'Exporting...' : '📥 Export CSV'}
@@ -274,7 +289,7 @@ export default function Home() {
 
               <button
                 onClick={() => setShowSettings(true)}
-                className="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 font-medium min-h-[44px]"
+                className="btn-meridian btn-secondary px-4 py-2 rounded-lg font-medium min-h-[44px]"
                 title="Open settings (⌘+,)"
               >
                 ⚙️
@@ -291,21 +306,37 @@ export default function Home() {
           <StatsSkeleton />
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-            <div className="bg-white rounded-xl shadow-md p-6">
-              <p className="text-sm text-gray-600 font-medium">Total Trends</p>
-              <p className="text-3xl font-bold text-gray-900 mt-1">{trends.length}</p>
+            <div className="trend-card p-6 animate-stagger-in stagger-1">
+              <p className="text-sm font-medium" style={{ color: 'var(--color-chrome-dirty)' }}>Total Trends</p>
+              <p 
+                className="text-3xl font-bold mt-1"
+                style={{ 
+                  color: 'var(--color-slime)',
+                  textShadow: '0 0 15px rgba(42, 255, 0, 0.4)'
+                }}
+              >
+                {trends.length}
+              </p>
             </div>
 
-            <div className="bg-white rounded-xl shadow-md p-6">
-              <p className="text-sm text-gray-600 font-medium">Early Warnings</p>
-              <p className="text-3xl font-bold text-red-600 mt-1">{earlyWarningCount}</p>
-              <p className="text-xs text-gray-500 mt-1">Trends growing &gt;50% WoW</p>
+            <div className="trend-card p-6 animate-stagger-in stagger-2">
+              <p className="text-sm font-medium" style={{ color: 'var(--color-chrome-dirty)' }}>Early Warnings</p>
+              <p 
+                className="text-3xl font-bold mt-1"
+                style={{ 
+                  color: 'var(--color-rose)',
+                  textShadow: '0 0 15px rgba(255, 46, 136, 0.4)'
+                }}
+              >
+                {earlyWarningCount}
+              </p>
+              <p className="text-xs mt-1" style={{ color: 'var(--color-chrome-dirty)' }}>Trends growing &gt;50% WoW</p>
             </div>
 
-            <div className="bg-white rounded-xl shadow-md p-6">
-              <p className="text-sm text-gray-600 font-medium">Last Updated</p>
-              <p className="text-lg font-bold text-gray-900 mt-1">{new Date().toLocaleDateString()}</p>
-              <p className="text-xs text-gray-500 mt-1">
+            <div className="trend-card p-6 animate-stagger-in stagger-3">
+              <p className="text-sm font-medium" style={{ color: 'var(--color-chrome-dirty)' }}>Last Updated</p>
+              <p className="text-lg font-bold mt-1" style={{ color: 'var(--color-cyan)' }}>{new Date().toLocaleDateString()}</p>
+              <p className="text-xs mt-1" style={{ color: 'var(--color-chrome-dirty)' }}>
                 Data refreshes every {Math.floor(settings.preferences.refreshInterval / 60)} hours
               </p>
             </div>
@@ -317,14 +348,20 @@ export default function Home() {
 
         {/* Early Warning Banner */}
         {!isLoading && earlyWarningCount > 0 && (
-          <div className="bg-gradient-to-r from-red-50 to-orange-50 border border-red-200 rounded-xl p-4 mb-6">
+          <div 
+            className="rounded-xl p-4 mb-6 decode-pulse"
+            style={{
+              background: 'rgba(255, 46, 136, 0.15)',
+              border: '1px solid rgba(255, 46, 136, 0.4)'
+            }}
+          >
             <div className="flex items-center gap-3">
               <span className="text-3xl">🚨</span>
               <div>
-                <h3 className="font-semibold text-red-800">
+                <h3 className="font-semibold" style={{ color: 'var(--color-rose)' }}>
                   {earlyWarningCount} Early Warning Trend{earlyWarningCount > 1 ? 's' : ''}
                 </h3>
-                <p className="text-sm text-red-700">
+                <p className="text-sm" style={{ color: 'var(--color-chrome-dirty)' }}>
                   These trends are growing rapidly and have high viral potential. Click to learn more.
                 </p>
               </div>
@@ -347,11 +384,12 @@ export default function Home() {
                 onClick={() => handleTrendClick(trend.id)}
                 className={
                   focusedIndex === index
-                    ? 'ring-4 ring-blue-500 rounded-xl'
+                    ? 'rounded-xl ring-2 ring-[var(--color-slime)]'
                     : ''
                 }
+                style={focusedIndex === index ? { boxShadow: '0 0 20px rgba(42, 255, 0, 0.4)' } : {}}
               >
-                <TrendCard trend={trend} onClick={() => handleTrendClick(trend.id)} />
+                <TrendCard trend={trend} onClick={() => handleTrendClick(trend.id)} index={index} />
               </div>
             ))}
           </div>
@@ -359,13 +397,13 @@ export default function Home() {
       </main>
 
       {/* Footer */}
-      <footer className="bg-white border-t border-gray-200 mt-12">
+      <footer className="border-t mt-12" style={{ background: 'var(--color-midnight)', borderColor: 'rgba(107, 114, 128, 0.3)' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <p className="text-center text-gray-600 text-sm">
+          <p className="text-center text-sm" style={{ color: 'var(--color-chrome-dirty)' }}>
             TikTok Trend Decoder MVP — Built with Next.js, TypeScript, and Tailwind CSS
           </p>
-          <p className="text-center text-gray-500 text-xs mt-2">
-            Press <kbd className="px-2 py-1 bg-gray-200 rounded text-xs">?</kbd> for keyboard shortcuts
+          <p className="text-center text-xs mt-2" style={{ color: 'var(--color-chrome-dirty)' }}>
+            Press <kbd className="px-2 py-1 rounded text-xs" style={{ background: 'var(--color-panel)', border: '1px solid rgba(107, 114, 128, 0.3)' }}>?</kbd> for keyboard shortcuts
           </p>
         </div>
       </footer>

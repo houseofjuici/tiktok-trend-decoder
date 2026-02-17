@@ -14,15 +14,18 @@
     "@capacitor/core": "^8.1.0",
     "@capacitor/ios": "^8.1.0",
     "@meridian/ui": "file:../meridian-design-system/meridian-ui-0.1.0.tgz",
+    "@sentry/nextjs": "^10.39.0",
     "@types/better-sqlite3": "^7.6.13",
     "better-sqlite3": "^12.6.2",
     "csv-writer": "^1.6.0",
     "date-fns": "^4.1.0",
+    "lucide-react": "^0.564.0",
     "next": "16.1.6",
     "posthog-js": "^1.176.0",
     "react": "19.2.3",
     "react-dom": "19.2.3",
-    "recharts": "^3.7.0"
+    "recharts": "^3.7.0",
+    "zod": "^3.25.76"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",

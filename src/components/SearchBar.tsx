@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useRef, ForwardedRef, forwardRef } from 'react';
+import { useState, useRef } from 'react';
 
 interface SearchBarProps {
   onSearch: (query: string, filters?: { type?: string; minGrowthRate?: number }) => void;
@@ -28,7 +28,7 @@ function SearchBar({ onSearch, isLoading, inputRef }: SearchBarProps) {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="bg-white rounded-xl shadow-md p-6 mb-6">
+    <form onSubmit={handleSubmit} className="decode-panel p-6 mb-6">
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         <div className="md:col-span-2">
           <input
@@ -37,7 +37,7 @@ function SearchBar({ onSearch, isLoading, inputRef }: SearchBarProps) {
             placeholder="Search trends... (Press / to focus)"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            className="search-input w-full px-4 py-3 rounded-lg"
             disabled={isLoading}
             aria-label="Search trends"
           />
@@ -47,7 +47,7 @@ function SearchBar({ onSearch, isLoading, inputRef }: SearchBarProps) {
           <select
             value={type}
             onChange={(e) => setType(e.target.value)}
-            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            className="search-input w-full px-4 py-3 rounded-lg appearance-none cursor-pointer"
             disabled={isLoading}
           >
             <option value="">All Types</option>
@@ -61,7 +61,7 @@ function SearchBar({ onSearch, isLoading, inputRef }: SearchBarProps) {
           <select
             value={minGrowth}
             onChange={(e) => setMinGrowth(e.target.value)}
-            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            className="search-input w-full px-4 py-3 rounded-lg appearance-none cursor-pointer"
             disabled={isLoading}
           >
             <option value="">All Growth Rates</option>
@@ -76,7 +76,7 @@ function SearchBar({ onSearch, isLoading, inputRef }: SearchBarProps) {
         <button
           type="submit"
           disabled={isLoading || !query}
-          className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:bg-gray-300 disabled:cursor-not-allowed font-medium"
+          className="btn-meridian btn-primary px-6 py-2 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed font-medium"
         >
           {isLoading ? 'Searching...' : 'Search'}
         </button>
@@ -90,7 +90,7 @@ function SearchBar({ onSearch, isLoading, inputRef }: SearchBarProps) {
               setMinGrowth('');
               onSearch('');
             }}
-            className="px-6 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 font-medium"
+            className="btn-meridian btn-secondary px-6 py-2 rounded-lg font-medium"
           >
             Clear
           </button>
